@@ -1,0 +1,117 @@
+/* Cores e estilos gerais usados em toda a página. */
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #0d1519;
+  color: #f5f6f5;
+  --accent: #f6cb66;
+  --muted: #b9c3c6;
+  --line: #33424a;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+/* A lateral e o conteúdo ficam lado a lado em telas largas. */
+.painel {
+  max-width: 90rem;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  min-height: 100vh;
+}
+.lateral { padding: 2.4rem 1.6rem; border-right: 1px solid var(--line); }
+.lateral nav { margin-top: 2.6rem; display: grid; gap: .5rem; }
+.lateral nav a { color: var(--muted); text-decoration: none; padding: .65rem; border-radius: .5rem; }
+.lateral nav a:hover { background: #243239; color: white; }
+.container { min-width: 0; padding: 2rem clamp(1rem, 3vw, 3rem); }
+.marca { color: inherit; text-decoration: none; font-size: 1.15rem; font-weight: 650; }
+.marca strong { color: var(--accent); letter-spacing: .12em; }
+.intro { margin-bottom: 1.4rem; }
+h1 { margin: 0 0 .9rem; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -.04em; }
+/* O primeiro filme aparece em uma área maior no início do catálogo. */
+.destaque {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: end;
+  min-height: clamp(16rem, 29vw, 23rem);
+  border-radius: 1.2rem;
+  background: #1e3941 center / cover;
+  margin-bottom: 1.5rem;
+}
+/* A sombra mantém a sinopse legível sobre a imagem. */
+.destaque::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #081014ed, #08101445 75%), linear-gradient(0deg, #081014ad, transparent 65%);
+}
+.destaque-texto { padding: clamp(1rem, 3vw, 2rem); max-width: 34rem; overflow-wrap: anywhere; }
+.destaque-texto span { color: var(--accent); }
+.destaque h2 { font-size: clamp(1.75rem, 4vw, 3.25rem); line-height: 1.05; margin: .5rem 0 .6rem; }
+.destaque p { line-height: 1.55; }
+h2 { margin-block: 0 .6rem; }
+label { display: block; margin-bottom: .5rem; color: var(--muted); }
+.campo { display: flex; flex-wrap: wrap; gap: .6rem; max-width: 42rem; }
+/* Os filtros podem quebrar em mais de uma linha quando falta espaço. */
+.generos { border: 0; padding: 0; margin: .9rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; min-width: 0; }
+.generos legend { padding: 0; margin-bottom: .4rem; color: var(--muted); }
+.generos label { position: relative; margin: 0; cursor: pointer; }
+.generos input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; }
+.generos span { display: block; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: 2rem; }
+.generos input:checked + span { background: var(--accent); color: #231e10; }
+.generos input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+input, button { font: inherit; border: 1px solid transparent; border-radius: .55rem; padding: .7rem .9rem; }
+input { flex: 1 1 13rem; min-width: 0; background: #172329; border-color: var(--line); color: inherit; }
+button { background: var(--accent); color: #231e10; font-weight: 680; cursor: pointer; }
+button:hover { filter: brightness(1.12); }
+:focus-visible { outline: 2px solid #ffe6a8; outline-offset: 3px; }
+.secundario { background: transparent; border-color: var(--line); color: inherit; }
+#status { color: var(--muted); margin-block: .5rem 1.2rem; }
+/* A grade calcula quantos cartões cabem na largura disponível. */
+.catalogo {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 3rem;
+  display: grid;
+  /* Reserva espaço para outros filmes, mesmo quando a busca só encontra um. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
+  gap: .8rem;
+}
+.card { min-width: 0; max-width: 15rem; overflow: hidden; border: 1px solid var(--line); border-radius: .8rem; background: #172329; }
+/* A capa preenche o cartão sem distorcer a imagem. */
+.capa {
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(145deg, #354f5e, #14262d);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.card article { padding: .8rem; }
+.card h3 { margin: 0 0 .65rem; font-size: 1rem; overflow-wrap: anywhere; }
+.card button { padding: .55rem .65rem; font-size: .9rem; }
+/* Janela de sinopse que abre por cima do catálogo. */
+dialog {
+  width: min(36rem, 100% - 2rem);
+  color: inherit;
+  background: #18272e;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1.4rem;
+}
+dialog::backdrop { background: #090810d9; }
+dialog form { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+dialog p { color: var(--muted); line-height: 1.6; }
+
+/* No celular, a navegação sobe e os cartões ocupam menos espaço. */
+@media (max-width: 700px) {
+  .painel { display: block; }
+  .lateral { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem; padding: 1rem; border-right: 0; border-bottom: 1px solid var(--line); }
+  .lateral nav { display: flex; flex-wrap: wrap; margin: 0; }
+  .container { padding-top: 1.2rem; }
+  .destaque { min-height: 14rem; background-position: 65% center; }
+  .catalogo { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); }
+}

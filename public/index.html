@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniFECAF Flix | Catálogo</title>
+  <link rel="stylesheet" href="/css/catalogo.css">
+  <script type="module" src="/js/catalogo.js"></script>
+</head>
+<body>
+  <div class="painel">
+    <aside class="lateral">
+      <a class="marca" href="/">UniFECAF <strong>FLIX</strong></a>
+      <nav aria-label="Catálogo">
+        <a href="#titulo">Início</a>
+        <a href="#resultado">Todos os filmes</a>
+      </nav>
+    </aside>
+  <main class="container">
+    <section class="intro" aria-labelledby="titulo">
+      <h1 id="titulo">Catálogo de filmes</h1>
+      <form id="busca" role="search">
+        <label for="termo">Buscar por título ou sinopse</label>
+        <div class="campo">
+          <input id="termo" name="nome" type="search" placeholder="Ex.: oceano">
+          <button type="submit">Buscar</button>
+          <button id="limpar" type="button" class="secundario" hidden>Limpar</button>
+        </div>
+        <fieldset id="generos" class="generos">
+          <legend>Gênero</legend>
+          <label><input type="radio" name="genero" value="" checked><span>Todos</span></label>
+          <label><input type="radio" name="genero" value="aventura"><span>Aventura</span></label>
+          <label><input type="radio" name="genero" value="drama"><span>Drama</span></label>
+          <label><input type="radio" name="genero" value="ficcao-cientifica"><span>Ficção científica</span></label>
+        </fieldset>
+      </form>
+    </section>
+    <!-- O JavaScript preenche o destaque depois de consultar a API. -->
+    <section id="destaque" class="destaque" aria-labelledby="destaque-titulo" hidden>
+      <div class="destaque-texto">
+        <span>Em destaque</span>
+        <h2 id="destaque-titulo"></h2>
+        <p id="destaque-sinopse"></p>
+        <button id="destaque-botao" type="button">Ver sinopse</button>
+      </div>
+    </section>
+    <!-- A lista começa vazia. Cada resposta da API gera os cartões aqui. -->
+    <section aria-labelledby="resultado">
+      <h2 id="resultado">Todos os filmes</h2>
+      <p id="status" role="status"></p>
+      <button id="repetir" type="button" class="secundario" hidden>Tentar novamente</button>
+      <ul id="filmes" class="catalogo"></ul>
+    </section>
+    <noscript>Ative o JavaScript para consultar o catálogo.</noscript>
+  </main>
+  </div>
+  <dialog id="detalhes" aria-labelledby="filme-titulo">
+    <form method="dialog"><button class="secundario" autofocus>Fechar</button></form>
+    <h2 id="filme-titulo"></h2>
+    <p id="filme-sinopse" role="status"></p>
+  </dialog>
+</body>
+</html>

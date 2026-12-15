@@ -1,0 +1,301 @@
+{
+  "info": {
+    "name": "UniFECAF Flix",
+    "description": "Testes da API com o catálogo de exemplo do script SQL do projeto.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Saúde da API",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Corpo JSON esperado', function () {",
+              "  pm.expect(pm.response.json().status).to.equal('ok');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Listar filmes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/controle-filmes/filme"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Corpo JSON esperado', function () { pm.expect(pm.response.json().filmes.map(filme => filme.id)).to.include(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Buscar Horizonte Azul",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/controle-filmes/filme/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Corpo JSON esperado', function () { pm.expect(pm.response.json().filme.nome).to.equal('Horizonte Azul'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filtrar por título completo",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/controle-filmes/filtro/filme?nome=Horizonte%20Azul"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Corpo JSON esperado', function () { pm.expect(pm.response.json().filmes.map(filme => filme.id)).to.include(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filtrar por título parcial",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/controle-filmes/filtro/filme?nome=Horizonte"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Corpo JSON esperado', function () { pm.expect(pm.response.json().filmes.map(filme => filme.id)).to.include(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filtrar por sinopse",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/controle-filmes/filtro/filme?nome=oceano"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Corpo JSON esperado', function () { pm.expect(pm.response.json().filmes.map(filme => filme.id)).to.include(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Buscar filme com ID inválido",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/controle-filmes/filme/abc"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test('Corpo JSON esperado', function () {",
+              "  pm.expect(pm.response.json().erro).to.be.a('string').and.include('ID deve ser');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filtrar sem informar nome",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/controle-filmes/filtro/filme"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test('Corpo JSON esperado', function () {",
+              "  pm.expect(pm.response.json().erro).to.be.a('string').and.include('nome');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filtrar com nome vazio",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/controle-filmes/filtro/filme?nome="
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test('Corpo JSON esperado', function () {",
+              "  pm.expect(pm.response.json().erro).to.be.a('string').and.include('nome');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Buscar ID inexistente",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/controle-filmes/filme/999999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+              "pm.test('Corpo JSON esperado', function () { pm.expect(pm.response.json().erro).to.equal('Filme não encontrado.'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filtrar sem resultados",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/controle-filmes/filtro/filme?nome=termo-inexistente-123"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Corpo JSON esperado', function () { pm.expect(pm.response.json().filmes).to.eql([]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filtrar por gênero",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/controle-filmes/filtro/filme?genero=drama"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Filmes esperados', function () { pm.expect(pm.response.json().filmes.map(filme => filme.id)).to.eql([2]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Combinar texto e gênero",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/controle-filmes/filtro/filme?nome=oceano&genero=aventura"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Filmes esperados', function () { pm.expect(pm.response.json().filmes.map(filme => filme.id)).to.eql([1]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Combinação sem resultados",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/v1/controle-filmes/filtro/filme?nome=oceano&genero=drama"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Filmes esperados', function () { pm.expect(pm.response.json().filmes.map(filme => filme.id)).to.eql([]); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
